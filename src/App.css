@@ -788,6 +788,108 @@ button {
   letter-spacing: 1.5px;
   cursor: pointer;
 }
+/* ATM GIFT CARD */
+/* ATM BRI STYLE */
+.atm-card {
+  width: calc(100% - 40px);
+  max-width: 380px;
+  aspect-ratio: 1.9 / 1;
+min-height: 0;
+margin: 24px auto;
+padding: 22px 24px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: linear-gradient(
+  135deg,
+  #34383f 0%,
+  #171b22 55%,
+  #292d34 100%
+);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 40, 90, .25);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.atm-card::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  right: -100px;
+  top: 35px;
+  z-index: -1;
+}
+
+.atm-card::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  right: -65px;
+  top: 65px;
+  z-index: -1;
+}
+
+.atm-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.atm-card__type {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d9eaff;
+}
+
+.atm-card__chip {
+  width: 42px;
+  height: 32px;
+  margin-top: 25px;
+  border: 1px solid #c6a85f;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f4df9d, #bd9849);
+}
+
+.atm-card__number {
+  margin: 22px 0 10px;
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(17px, 5vw, 22px);
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.atm-card__name {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.atm-card button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: 1px solid #e5c779;
+  border-radius: 30px;
+  background: #e5c779;
+  color: #06396d;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
 /* Form Doa & Ucapan */
 .wishes__form {
   width: 100%;
@@ -1155,4 +1257,272 @@ button {
 }
 .gift__card + .gift__card {
   margin-top: 18px;
+}
+/* Countdown */
+.countdown__wrapper {
+  width: 100%;
+  max-width: 440px;
+  margin: 28px auto;
+  text-align: center;
+}
+
+.countdown__title {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a9826c;
+  margin-bottom: 16px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 440px;
+  margin: 28px auto;
+  text-align: center;
+}
+
+.countdown__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 5px;
+  background: #f8f1e9;
+  border: 1px solid #d8c5b3;
+  border-radius: 10px;
+}
+@keyframes countdownFlip {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.countdown__number {
+  font-family: 'Jost', sans-serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: #6b5140;
+  line-height: 1.2;
+animation: countdownFlip 0.35s ease-out;
+}
+
+.countdown__label {
+  margin-top: 6px;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #9b806b;
+}
+
+@media (max-width: 480px) {
+  .countdown {
+    gap: 7px;
+    margin: 22px 12px;
+  }
+
+  .countdown__number {
+    font-size: 23px;
+  }
+
+  .countdown__item {
+    padding: 12px 3px;
+  }
+}
+@media (max-width: 480px) {
+  .invitation__gift {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .gift__card {
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    padding: 28px 16px;
+  }
+
+  .gift__number {
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ATM CARD BRI */
+.atm-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 225px;
+  margin: 24px auto;
+  padding: 26px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(
+  135deg,
+  #34383f 0%,
+  #171b22 55%,
+  #292d34 100%
+);
+  border: 1px solid #e5e2dc;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+  color: #253b5a;
+}
+
+.atm-card::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -100px;
+  bottom: -130px;
+  border: 1px solid rgba(180, 180, 180, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.atm-card__logo {
+  text-align: right;
+  color: #073b70;
+  font-size: 27px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -1px;
+}
+
+.atm-card__logo::before {
+  content: "〰";
+  display: block;
+  color: #f4b400;
+  font-size: 30px;
+  line-height: 15px;
+}
+
+.atm-card__chip {
+  width: 48px;
+  height: 36px;
+  margin-top: 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f8e6a8, #c9a85b);
+  border: 1px solid #c7a65e;
+}
+
+.atm-card__chip span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 32%, rgba(130, 100, 40, .3) 33%, transparent 35%, transparent 65%, rgba(130, 100, 40, .3) 66%, transparent 68%);
+}
+
+.atm-card__number {
+  margin: 30px 0 8px;
+  font-size: 21px;
+  letter-spacing: 2px;
+  color: #f5f5f5;
+}
+
+.atm-card__name {
+  margin: 0 0 22px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #f5f5f5;
+  text-transform: uppercase;
+}
+
+.atm-card__copy {
+  position: relative;
+  z-index: 1;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: #a5a5a5;
+  color: white;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ATM CARD LAYOUT FIX */
+.atm-card {
+  height: 225px;
+  min-height: 225px;
+  aspect-ratio: auto;
+  padding: 0;
+}
+
+.atm-card__logo {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  margin: 0;
+}
+
+.atm-card__chip {
+  position: absolute;
+  top: 78px;
+  left: 25px;
+  margin: 0;
+}
+
+.atm-card__number {
+  position: absolute;
+  top: 125px;
+  left: 25px;
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 1.5px;
+}
+
+.atm-card__name {
+  position: absolute;
+  top: 145px;
+  left: 25px;
+  margin: 0;
+}
+
+.atm-card__copy {
+  position: absolute;
+  right: 25px;
+  bottom: 24px;
+}
+.gift-cards {
+  animation: giftFlyIn 0.65s ease-out both;
+}
+
+.gift-cards.is-closing {
+  animation: giftFlyOut 0.65s ease-in both;
+  pointer-events: none;
+}
+
+@keyframes giftFlyIn {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes giftFlyOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
 }

@@ -9,7 +9,11 @@ import danceCouple from './assets/dance-couple.png'
 import { CalendarDays, Clock3, MapPin } from 'lucide-react'
 import mataRanum from './assets/mata-ranum.png'
 import PrayersWishes from './components/PrayersWishes'
+import Countdown from './components/Countdown'
 export default function App() {
+const [showGift, setShowGift] = useState(false)
+const [copiedAccount, setCopiedAccount] = useState('')
+const [giftClosing, setGiftClosing] = useState(false)
   const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const handleOpenInvitation = () => {
@@ -52,11 +56,12 @@ const toggleMusic = async () => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
+  if (entry.isIntersecting) {
+    entry.target.classList.add('is-visible')
+  } else {
+    entry.target.classList.remove('is-visible')
+  }
+})
     },
     {
       threshold: 0.12,
@@ -205,6 +210,7 @@ const toggleMusic = async () => {
       <p>KAMIS, 17 DESEMBER 2026</p>
     </div>
 
+   <Countdown /> 
     <div className="event__row" data-reveal>
       <span className="event__icon">
   <Clock3 size={34} strokeWidth={1.5} />
@@ -244,43 +250,78 @@ const toggleMusic = async () => {
 
     {/* Kirim Hadiah */}
 <section className="invitation__gift">
-  <p>A LITTLE TOKEN OF LOVE</p>
   <h2>Wedding Gift</h2>
   <p>
+    
     Doa dan kehadiran Anda adalah hadiah terindah.
     Namun, jika ingin memberikan tanda kasih, dapat melalui:
   </p>
 
-  <div className="gift__card">
-    <p className="gift__bank">BANK BRI</p>
-    <p className="gift__number">455001016945530</p>
-    <p className="gift__name">DEASY RILIANI</p>
+ 
+<button
+  type="button"
+  className="gift__reveal"
+  onClick={() => {
+  if (showGift) {
+    setGiftClosing(true)
+    setTimeout(() => {
+      setShowGift(false)
+      setGiftClosing(false)
+    }, 650)
+  } else {
+    setShowGift(true)
+  }
+}}
+>
+  {showGift ? 'KLIK DISINI' : 'KLIK DISINI'}
+</button>
 
-    <button
-      type="button"
-      onClick={() => {
-        navigator.clipboard.writeText('455001016945530')
-          .then(() => alert('Nomor rekening berhasil disalin!'))
-      }}
-    >
-      SALIN NOMOR REKENING
-    </button>
+{showGift && (
+  <div className={`gift-cards ${giftClosing ? 'is-closing' : ''}`}>
+  
+<div className="atm-card">
+  <div className="atm-card__logo">BRI</div>
+  <div className="atm-card__chip">
+    <span></span>
   </div>
-  <div className="gift__card">
-  <p className="gift__bank">BANK BRI</p>
-  <p className="gift__number">455001041479538</p>
-  <p className="gift__name">MIKA STEPI RACA</p>
-
+  <p className="atm-card__number">455001016945530</p>
+  <p className="atm-card__name">DEASY RILIANI</p>
   <button
     type="button"
-    onClick={() => {
-      navigator.clipboard.writeText('455001041479538')
-        .then(() => alert('Nomor rekening berhasil disalin!'))
-    }}
+    className="atm-card__copy"
+    onClick={async () => {
+  await navigator.clipboard.writeText('455001016945530')
+setCopiedAccount('deasy')
+  setTimeout(() => setCopiedAccount(''), 2000)
+}}
   >
-    SALIN NOMOR REKENING
+    {copiedAccount === 'deasy' ? 'Tersalin ✓' : 'Copy'}
   </button>
 </div>
+
+<div className="atm-card">
+  <div className="atm-card__logo">BRI</div>
+  <div className="atm-card__chip">
+    <span></span>
+  </div>
+  <p className="atm-card__number">455001041479538</p>
+  <p className="atm-card__name">MIKA STEPI RACA</p>
+  <button
+    type="button"
+    className="atm-card__copy"
+    onClick={async () => {
+  await navigator.clipboard.writeText('455001041479538')
+  setCopiedAccount('mika')
+  setTimeout(() => setCopiedAccount(''), 2000)
+}}
+  >
+    {copiedAccount === 'mika' ? 'Tersalin ✓' : 'Copy'}
+  </button>
+</div>
+
+</div>
+)}
+
 </section>
 
     <footer className="invitation__footer">
