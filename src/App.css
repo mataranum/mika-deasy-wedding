@@ -1526,3 +1526,13 @@ animation: countdownFlip 0.35s ease-out;
     transform: translateY(-100px);
   }
 }
+
+/* FIX TULISAN THE BEAUTY DI HP */
+@media (max-width: 480px) {
+  .couple__bride .couple__art-label {
+    top: 8%;
+    right: 2%;
+    left: auto;
+    font-size: 28px;
+  }
+}
