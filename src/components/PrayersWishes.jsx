@@ -56,7 +56,6 @@ export default function PrayersWishes() {
 
   return (
     <section className="invitation__wishes" id="wishes">
-      <p>DOA DAN UCAPAN</p>
       <h2>Doa & Ucapan</h2>
       <p>Tinggalkan doa dan ucapan terbaik untuk kami.</p>
 
