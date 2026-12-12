@@ -1,0 +1,73 @@
+
+/* =================================
+   WEDDINGSTUDIO PRIMITIVES
+================================= */
+
+/* Ornamen hati */
+.heart {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Kerangka section */
+.section-frame {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter);
+  text-align: center;
+  background: var(--ivory);
+}
+
+.section-frame--linen {
+  background: var(--linen);
+}
+
+.section-frame--plain {
+  background: transparent;
+}
+
+/* Typography script */
+.script-text {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+.script-text--md {
+  font-size: 32px;
+}
+
+.script-text--lg {
+  font-size: 44px;
+}
+
+.script-text--xl {
+  font-size: 56px;
+}
+
+@media (min-width: 480px) {
+  .script-text--lg {
+    font-size: 56px;
+  }
+
+  .script-text--xl {
+    font-size: 72px;
+  }
+}
+
+/* Animasi muncul saat scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms var(--ease-soft),
+    transform 600ms var(--ease-soft);
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}

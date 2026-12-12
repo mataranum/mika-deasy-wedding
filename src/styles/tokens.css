@@ -1,0 +1,60 @@
+
+/* =================================
+   WEDDINGSTUDIO DESIGN TOKENS
+================================= */
+
+/* TEMA 1: BLUSH IVORY */
+:root,
+:root[data-theme='blush-ivory'] {
+  --page-bg: #f4d9e0;
+  --ivory: #fbf7f1;
+  --linen: #f1e9df;
+  --ink: #1f1b1a;
+  --ink-soft: #6b625c;
+  --accent: #b8232f;
+  --accent-soft: #e7b7be;
+}
+
+/* TEMA 2: CLASSIC MONOCHROME */
+:root[data-theme='classic-monochrome'] {
+  --page-bg: #e9e9e7;
+  --ivory: #fafaf8;
+  --linen: #f0f0ee;
+  --ink: #161616;
+  --ink-soft: #5e5e5e;
+  --accent: #3a3a3a;
+  --accent-soft: #c9c9c9;
+}
+
+/* TEMA 3: SAGE ROMANCE */
+:root[data-theme='sage-romance'] {
+  --page-bg: #dde5d8;
+  --ivory: #f8f9f4;
+  --linen: #edf0e6;
+  --ink: #22302a;
+  --ink-soft: #5f6b63;
+  --accent: #a8646e;
+  --accent-soft: #d9b3b9;
+}
+
+/* FONT DAN SPACING */
+:root {
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'Jost', system-ui, -apple-system, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  --gutter: 24px;
+  --content-max: 430px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
